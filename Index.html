@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Walma's Digital Hub | Digital Skills, Coding &amp; Design Institute</title>
+  <style>
+    :root {
+      --bg: #f3f6f8;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f2942;
+      --muted: #4a607a;
+      --primary: #0f4c5c;
+      --primary-dark: #09323d;
+      --primary-light: #e4f2f0;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --accent-soft: #fef3c7;
+      --accent-ink: #92400e;
+      --success-bg: #dcfce7;
+      --success-ink: #14532d;
+      --border: #d8e2ec;
+      --shadow: 0 10px 25px rgba(15, 41, 66, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: var(--primary);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Top Announcement Bar */
+    .top-bar {
+      background: var(--primary-dark);
+      color: #e6f4f1;
+      font-size: 0.88rem;
+      padding: 0.55rem 0;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .top-bar strong {
+      color: #fde68a;
+    }
+
+    /* Sticky Header & Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+    }
+
+    .brand {
+      margin: 0;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .brand a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #b5dcd6;
+      border-radius: 8px;
+      padding: 0.5rem 0.85rem;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      display: inline-block;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    nav a:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    nav a.nav-cta {
+      background: var(--accent);
+      color: #ffffff;
+      margin-left: 0.25rem;
+    }
+
+    nav a.nav-cta:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    /* Hero Section */
+    .hero {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.75rem;
+      align-items: center;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, #197278 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 2.25rem;
+      box-shadow: 0 18px 36px rgba(9, 50, 61, 0.18);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(254, 243, 199, 0.18);
+      border: 1px solid rgba(253, 230, 138, 0.4);
+      color: #fde68a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero h2 {
+      margin: 0 0 0.85rem;
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0 0 1.4rem;
+      color: #e2f1ef;
+      font-size: 1.02rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.75rem 1.3rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.96rem;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e6eef5;
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover {
+      background: #d3e1ee;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .hero-caption {
+      margin-top: 0.65rem;
+      background: rgba(9, 50, 61, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.85rem;
+      color: #f1f5f9;
+    }
+
+    /* Stats Strip */
+    .stats-grid {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-number {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      margin-top: 0.25rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Sections & Cards */
+    main {
+      padding-bottom: 3.5rem;
+    }
+
+    .section-card {
+      margin-top: 1.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.85rem;
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      margin-bottom: 1.35rem;
+    }
+
+    .section-head h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.55rem;
+      color: var(--primary-dark);
+      letter-spacing: -0.01em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 1.6rem;
+      align-items: center;
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+    }
+
+    .checklist li {
+      padding-left: 1.5rem;
+      position: relative;
+      margin-bottom: 0.55rem;
+    }
+
+    .checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .pillars-grid {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .pillar {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 1.15rem;
+    }
+
+    .pillar:nth-child(2) {
+      border-top-color: var(--accent);
+    }
+
+    .pillar:nth-child(3) {
+      border-top-color: #197278;
+    }
+
+    .pillar h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.05rem;
+    }
+
+    .pillar p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    /* Filter Buttons & Table */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .filter-btn {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.42rem 0.95rem;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fafcfd;
+    }
+
+    tbody tr:hover {
+      background: #f0f7f6;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-beginner {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-intermediate {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .badge-all {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    .row-link {
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+
+    .row-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Testimonials */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .quote-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .quote-card blockquote {
+      margin: 0;
+      font-style: italic;
+      color: var(--ink);
+      font-size: 0.95rem;
+    }
+
+    .quote-author {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* FAQ Details */
+    .faq-list {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    details {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1.15rem;
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--primary-dark);
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      float: right;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      margin: 0.65rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Admissions & Contact Grid */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.15rem;
+      background: var(--surface-alt);
+    }
+
+    legend {
+      font-weight: 700;
+      color: var(--primary);
+      padding: 0 0.45rem;
+    }
+
+    .field {
+      margin-bottom: 0.95rem;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 0.35rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      font: inherit;
+      color: var(--ink);
+      background: #ffffff;
+      border: 1px solid #b8c9d9;
+      border-radius: 8px;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid rgba(15, 76, 92, 0.22);
+      border-color: var(--primary);
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .status-msg {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      background: var(--success-bg);
+      border: 1px solid #86efac;
+      color: var(--success-ink);
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .info-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+
+    .info-box h3 {
+      margin: 0 0 0.75rem;
+      color: var(--primary-dark);
+      font-size: 1.1rem;
+    }
+
+    .info-item {
+      margin-bottom: 1rem;
+      font-size: 0.93rem;
+    }
+
+    .info-item strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 0.15rem;
+    }
+
+    .info-item span,
+    .info-item address {
+      font-style: normal;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-dark);
+      color: #cbd5e1;
+      padding: 2.25rem 0 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-brand {
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0 0 0.5rem;
+    }
+
+    footer h4 {
+      color: #ffffff;
+      margin: 0 0 0.65rem;
+      font-size: 0.95rem;
+    }
+
+    footer ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    footer li {
+      margin-bottom: 0.4rem;
+    }
+
+    footer a {
+      color: #bae6fd;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      padding-top: 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .hero,
+      .two-col,
+      .contact-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 1.65rem;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      nav {
+        display: none;
+        width: 100%;
+      }
+
+      nav.open {
+        display: block;
+      }
+
+      nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.35rem;
+        padding-top: 0.75rem;
+      }
+
+      nav a {
+        padding: 0.6rem 0.8rem;
+      }
+
+      nav a.nav-cta {
+        margin-left: 0;
+        text-align: center;
+      }
+
+      .header-inner {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span><strong>Admissions Open:</strong> January 2027 Cohort — Limited seats per lab</span>
+      <span>Mon–Sat: 8:30 AM – 6:30 PM &nbsp;|&nbsp; admissions@walmasdigitalhub.org</span>
+    </div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="container header-inner">
+      <h1 class="brand">
+        <span class="brand-badge" aria-hidden="true">W</span>
+        <a href="#top">
+          Walma's Digital Hub
+          <small>Digital Skills &amp; Career Institute</small>
+        </a>
+      </h1>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">
+        Menu
+      </button>
+      <nav id="mainNav" aria-label="Primary Navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#stories">Stories</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact" class="nav-cta">Apply Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Practical Tech &amp; Workplace Training</span>
+        <h2>Build Job-Ready Digital Skills Through Real Projects</h2>
+        <p>
+          Walma's Digital Hub helps students, job seekers, and small business teams master
+          web development, UI/UX design, data spreadsheets, and modern digital tools in
+          mentor-guided computer labs.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">Reserve a Cohort Seat</a>
+          <a class="btn btn-outline" href="#programs">Browse Programs</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img
+          src="https://5375473.fs1.hubspotusercontent-na1.net/hubfs/5375473/Featured%20Image%20-%20What%20is%20Coding_.jpg"
+          alt="Learners working together on laptops in a bright training room"
+        >
+        <div class="hero-caption">
+          Guided lab cohorts with weekly code &amp; portfolio reviews
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Metrics -->
+    <section class="stats-grid" aria-label="Hub Highlights">
+      <div class="stat-card">
+        <div class="stat-number">18 Seats</div>
+        <div class="stat-label">Maximum cohort size per lab session</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Hands-on practical assignments &amp; capstones</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">6–12 Wks</div>
+        <div class="stat-label">Focused weekday &amp; weekend schedules</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">Certificate</div>
+        <div class="stat-label">Awarded upon completing capstone project</div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-card">
+      <div class="section-head">
+        <h2>About Walma's Digital Hub</h2>
+        <p>Structured training designed to take learners from foundational concepts to real-world output.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="media-frame">
+          <img
+            src="https://chronus.com/_next/image?url=%2Fimages%2Fpages%2Fhow-to-start-a-mentoring-program%2FNEW123.jpg&w=3840&q=75&dpl=dpl_A7isNKiA6k219wm2z87rAYWbH8FR"
+            alt="Mentor guiding students around a laptop in a collaborative learning space"
+          >
+        </div>
+        <div>
+          <p>
+            At Walma's Digital Hub, learning happens by building. Instead of passive lectures,
+            participants write code, design interfaces, clean data, and present finished work
+            each week with direct instructor feedback.
+          </p>
+          <ul class="checklist">
+            <li><strong>Beginner-friendly pacing:</strong> Clear step-by-step foundations before advanced topics.</li>
+            <li><strong>Portfolio-first outcomes:</strong> Graduate with live links, templates, and practical samples.</li>
+            <li><strong>Career &amp; freelance readiness:</strong> Practical guidance on resumes, client briefs, and interviews.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar">
+          <h3>Lab-First Curriculum</h3>
+          <p>Every session pairs short demonstrations with live practice so you build muscle memory.</p>
+        </article>
+        <article class="pillar">
+          <h3>Mentor Office Hours</h3>
+          <p>Get unstuck quickly with dedicated review times for debugging, layout fixes, and feedback.</p>
+        </article>
+        <article class="pillar">
+          <h3>Flexible Cohorts</h3>
+          <p>Morning, afternoon, evening, and Saturday tracks fit around school, jobs, and family.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Programs Table with Filter -->
+    <section id="programs" class="section-card">
+      <div class="section-head">
+        <h2>Training Programs &amp; Schedules</h2>
+        <p>Filter by track level and click any program to pre-select it in the inquiry form below.</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter programs by level">
+        <button type="button" class="filter-btn active" data-filter="all">All Programs</button>
+        <button type="button" class="filter-btn" data-filter="beginner">Beginner</button>
+        <button type="button" class="filter-btn" data-filter="all-levels">All Levels</button>
+        <button type="button" class="filter-btn" data-filter="intermediate">Intermediate</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>January 2027 Cohort Offerings</caption>
+          <thead>
+            <tr>
+              <th scope="col">Program</th>
+              <th scope="col">Level</th>
+              <th scope="col">Duration</th>
+              <th scope="col">Schedule</th>
+              <th scope="col">Tuition</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody id="programsBody">
+            <tr data-level="beginner">
+              <td><strong>Web Foundations</strong><br><span style="color:var(--muted);font-size:0.86rem;">HTML5, Modern CSS, Responsive Layout &amp; Git</span></td>
+              <td><span class="badge badge-beginner">Beginner</span></td>
+              <td>8 Weeks</td>
+              <td>Mon / Wed / Fri (2:00 PM – 4:30 PM)</td>
+              <td>$140</td>
+              <td><a href="#contact" class="row-link" data-select-program="Web Foundations (HTML5, CSS &amp; Git)">Select</a></td>
+            </tr>
+            <tr data-level="all-levels">
+              <td><strong>Digital Office &amp; Data Spreadsheets</strong><br><span style="color:var(--muted);font-size:0.86rem;">Excel/Sheets Formulas, Pivot Summaries &amp; Reporting</span></td>
+              <td><span class="badge badge-all">All Levels</span></td>
+              <td>6 Weeks</td>
+              <td>Tue / Thu (9:00 AM – 11:30 AM)</td>
+              <td>$110</td>
+              <td><a href="#contact" class="row-link" data-select-program="Digital Office &amp; Data Spreadsheets">Select</a></td>
+            </tr>
+            <tr data-level="all-levels">
+              <td><strong>UI/UX &amp; Visual Design Essentials</strong><br><span style="color:var(--muted);font-size:0.86rem;">Wireframing, Typography, Color Systems &amp; Prototyping</span></td>
+              <td><span class="badge badge-all">All Levels</span></td>
+              <td>8 Weeks</td>
+              <td>Saturdays (9:30 AM – 2:30 PM)</td>
+              <td>$150</td>
+              <td><a href="#contact" class="row-link" data-select-program="UI/UX &amp; Visual Design Essentials">Select</a></td>
+            </tr>
+            <tr data-level="intermediate">
+              <td><strong>Front-End Web Development</strong><br><span style="color:var(--muted);font-size:0.86rem;">Interactive JavaScript, DOM, APIs &amp; Capstone Project</span></td>
+              <td><span class="badge badge-intermediate">Intermediate</span></td>
+              <td>12 Weeks</td>
+              <td>Mon – Thu (5:30 PM – 7:30 PM)</td>
+              <td>$220</td>
+              <td><a href="#contact" class="row-link" data-select-program="Front-End Web Development">Select</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Student Stories -->
+    <section id="stories" class="section-card">
+      <div class="section-head">
+        <h2>Learner Outcomes</h2>
+        <p>How practical lab training helps participants apply digital skills in everyday work.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <article class="quote-card">
+          <blockquote>
+            "Before joining Walma's Digital Hub, I only knew basic typing. By week six I had built
+            and published a clean multi-section website for a local shop."
+          </blockquote>
+          <div class="quote-author">— Patience K., Web Foundations Graduate</div>
+        </article>
+
+        <article class="quote-card">
+          <blockquote>
+            "The spreadsheet and reporting labs cut my weekly inventory tracking time in half at my
+            retail job. The instructors checked every formula with us."
+          </blockquote>
+          <div class="quote-author">— Samuel D., Digital Office Cohort</div>
+        </article>
+
+        <article class="quote-card">
+          <blockquote>
+            "Having small groups meant I could ask questions freely whenever my layout broke.
+            I left with real projects I could show during interviews."
+          </blockquote>
+          <div class="quote-author">— Mariama T., UI/UX &amp; Design Track</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section-card">
+      <div class="section-head">
+        <h2>Frequently Asked Questions</h2>
+        <p>Quick answers for prospective students, parents, and sponsors.</p>
+      </div>
+
+      <div class="faq-list">
+        <details open>
+          <summary>Do I need prior coding or design experience to start?</summary>
+          <p>
+            No prior coding experience is required for Web Foundations, Digital Office &amp; Data
+            Spreadsheets, or UI/UX Essentials. We start from the ground up. Front-End Web
+            Development is best suited for learners comfortable with basic HTML and CSS.
+          </p>
+        </details>
+
+        <details>
+          <summary>Do I need to bring my own laptop?</summary>
+          <p>
+            You are welcome to bring your own laptop so you can practice at home, and lab
+            workstations are also available during scheduled on-site sessions.
+          </p>
+        </details>
+
+        <details>
+          <summary>Will I receive a certificate at the end of a program?</summary>
+          <p>
+            Yes. Learners who attend sessions consistently and complete their final project or
+            practical assessment receive a Certificate of Completion from Walma's Digital Hub.
+          </p>
+        </details>
+
+        <details>
+          <summary>Can tuition be paid in installments or sponsored by an organization?</summary>
+          <p>
+            Yes. We offer split payment options and accept registrations sponsored by employers,
+            NGOs, or family members. Mention your preference in the inquiry form below.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Admissions & Contact Section -->
+    <section id="contact" class="section-card">
+      <div class="section-head">
+        <h2>Admissions &amp; Inquiry Form</h2>
+        <p>Request a syllabus, check seat availability, or reserve your spot for the next cohort.</p>
+      </div>
+
+      <div class="contact-grid">
+        <form id="inquiryForm">
+          <fieldset>
+            <legend>1. Applicant Information</legend>
+
+            <div class="field">
+              <label for="fullName">Full Name *</label>
+              <input type="text" id="fullName" name="fullName" placeholder="e.g., Grace Walma" required>
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone / WhatsApp Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+231 00 000 0000">
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Track &amp; Learning Goals</legend>
+
+            <div class="field">
+              <label for="program">Preferred Program *</label>
+              <select id="program" name="program" required>
+                <option value="">-- Select a program --</option>
+                <option value="Web Foundations (HTML5, CSS &amp; Git)">Web Foundations (HTML5, CSS &amp; Git)</option>
+                <option value="Digital Office &amp; Data Spreadsheets">Digital Office &amp; Data Spreadsheets</option>
+                <option value="UI/UX &amp; Visual Design Essentials">UI/UX &amp; Visual Design Essentials</option>
+                <option value="Front-End Web Development">Front-End Web Development</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="startGoal">What would you like to achieve?</label>
+              <textarea id="startGoal" name="startGoal" rows="4" placeholder="Tell us about your current experience, preferred schedule, or questions..." required></textarea>
+            </div>
+          </fieldset>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+            <button type="reset" class="btn btn-secondary">Clear Form</button>
+          </div>
+
+          <p id="formStatus" class="status-msg" role="status" aria-live="polite" hidden></p>
+        </form>
+
+        <aside class="info-box">
+          <h3>Campus &amp; Admissions Desk</h3>
+
+          <div class="info-item">
+            <strong>Location</strong>
+            <address>
+              Walma's Digital Hub<br>
+              Broad Street Innovation Block, Suite 204
+            </address>
+          </div>
+
+          <div class="info-item">
+            <strong>Office &amp; Lab Hours</strong>
+            <span>Monday – Saturday: 8:30 AM – 6:30 PM<br>Sunday: Closed</span>
+          </div>
+
+          <div class="info-item">
+            <strong>Direct Contact</strong>
+            <span>
+              Email: <a href="mailto:admissions@walmasdigitalhub.org">admissions@walmasdigitalhub.org</a><br>
+              Admissions Desk: +231 (0) 77 000 1920
+            </span>
+          </div>
+
+          <div class="info-item" style="margin-bottom:0;">
+            <strong>Next Intake</strong>
+            <span>Orientation begins January 11, 2027. Early registration is recommended.</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Walma's Digital Hub</p>
+          <p style="margin:0;color:#cbd5e1;">
+            Empowering learners with practical digital, web, design, and workplace skills
+            through hands-on training.
+          </p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about">About the Hub</a></li>
+            <li><a href="#programs">Training Programs</a></li>
+            <li><a href="#stories">Learner Outcomes</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Apply &amp; Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Programs</h4>
+          <ul>
+            <li><a href="#programs">Web Foundations</a></li>
+            <li><a href="#programs">Digital Office &amp; Data</a></li>
+            <li><a href="#programs">UI/UX &amp; Design Essentials</a></li>
+            <li><a href="#programs">Front-End Development</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Walma's Digital Hub. All rights reserved.</span>
+        <span>Built with HTML5, CSS3 &amp; JavaScript</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    mainNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Program level filter
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const programRows = document.querySelectorAll("#programsBody tr");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filterValue = btn.dataset.filter;
+
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        programRows.forEach((row) => {
+          const matches = filterValue === "all" || row.dataset.level === filterValue;
+          row.style.display = matches ? "" : "none";
+        });
+      });
+    });
+
+    // Pre-select program in form when clicking "Select" in the table
+    const programSelect = document.getElementById("program");
+    document.querySelectorAll("[data-select-program]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const selectedProgram = link.getAttribute("data-select-program");
